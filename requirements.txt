@@ -1,0 +1,13 @@
+# Pin exact versions after your first successful run: pip freeze | grep -iE "ultralytics|torch|fastapi|uvicorn|python-multipart|pillow|opencv|pyyaml|pytest|httpx"
+# and copy the numbers into section 7.2 of the LLD.
+ultralytics
+torch
+fastapi
+uvicorn
+python-multipart
+pillow
+opencv-python
+pyyaml
+numpy
+pytest
+httpx

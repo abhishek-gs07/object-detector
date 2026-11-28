@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Large files: link to the source instead of committing
+data/images/
+data/labels/
+raw_export/
+runs/
+*.pt

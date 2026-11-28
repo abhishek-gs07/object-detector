@@ -1,0 +1,27 @@
+# Object Detector settings. Relative paths are resolved from the project root.
+# Values marked (start) are starting values: tune them on the validation set.
+model:
+  pretrained: yolo26n.pt            # COCO-pretrained start weights. Never train from scratch.
+  weights: runs/finetune/weights/best.pt   # fine-tuned weights used by the service
+  version: yolo26n-ft-v1            # label returned in every response
+  imgsz: 640
+detect:
+  confidence: 0.25                  # (start) boxes below this score are dropped
+  iou: 0.5                          # (start) IoU threshold for removing duplicate boxes (NMS)
+  extra_predict_args: {}            # extra keyword arguments for model.predict, see README "IoU / NMS"
+upload:
+  max_mb: 5
+  allowed_extensions: [jpg, jpeg, png]
+data:
+  split: [0.7, 0.2, 0.1]            # train, validation, test
+train:
+  seed: 42
+  epochs: 50                        # (start)
+  batch: 16                         # (start)
+  project: runs
+  name: finetune
+  device: null                      # null = let Ultralytics choose (GPU if available)
+paths:
+  data_root: data/
+  data_yaml: data/data.yaml
+  results_dir: results/
